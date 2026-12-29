@@ -2,7 +2,8 @@
 
 Socle local de traçabilité automobile. React communique directement avec
 Ganache via Ethers. La page d'accueil lit la version du contrat déployé.
-Les sept routes métier sont réservées aux prochaines contributions.
+Le module [Identités et registre](docs/specifications/m1.md) est disponible
+sur les routes #/identity et #/assets. Les autres écrans restent réservés.
 
 ## Lancement
 

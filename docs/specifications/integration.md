@@ -1,16 +1,16 @@
 # Interfaces communes proposées le 29 décembre 2026
 
 Décisions de départ à valider avec Adil et les responsables de modules.
-Le contrat déployé fournit VERSION, les limites proposées et AccessControl.
-Les méthodes métier sont des cibles de développement. Voir
+La version 0.2.0 intègre [M1](m1.md), les limites proposées et AccessControl.
+Les méthodes M2 à M4 restent des cibles de développement. Voir
 [les signatures et événements](../../blockchain/contracts/shared/ITraceGraph.sol)
 et [les types correspondants](../../frontend/src/types/index.ts).
 
 ## Stockage et accès
 
 Un déploiement TraceGraph compose les futurs modules sur TraceGraphStorage.
-Le déployeur reçoit DEFAULT_ADMIN_ROLE. M1 doit synchroniser les changements
-de rôle et d'activité avec les droits OpenZeppelin, y compris les chemins
+Le déployeur reçoit DEFAULT_ADMIN_ROLE. M1 synchronise les changements
+de rôle et d'activité avec les droits OpenZeppelin et bloque les mutations directes
 grantRole, revokeRole et renounceRole. Ne jamais déduire un droit du rôle
 par défaut d'une adresse inconnue. Vérifier chaque mutation dans le contrat.
 
