@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
-import { Box, ChevronRight, Layers3, Plus, RotateCw, Search, Users, X } from "lucide-react";
+import { Box, ChevronRight, CircleAlert, Layers3, Plus, RotateCw, Search, Users, X } from "lucide-react";
 import { Panel } from "../../components/Panel";
 import { Role, type Actor, type Asset } from "../../types";
 import { simulated } from "../../web3";
@@ -75,9 +75,21 @@ export function Registry({ account, assetsMode }: { account: string; assetsMode:
     } catch (e) { setProblem(message(e)); }
   }
 
+  const disabled = !simulated && !state.error && current?.active === false;
   const info = simulated ? "Simulation en lecture seule" : !account ? "Connectez MetaMask pour accéder aux actions autorisées." :
-    !current ? "Compte non enregistré" : roles[current.role]+(current.active ? "" : " · Compte désactivé");
+    !current ? "Compte non enregistré" : roles[current.role];
   return <div className="m1 space-y-4">
+    {disabled && <section role="alert" aria-labelledby="disabled-title"
+      className="flex items-start gap-3 rounded-xl border border-red-200 border-l-4 border-l-red-700 bg-red-50 p-4 sm:gap-4 sm:p-5">
+      <CircleAlert aria-hidden="true" size={26} className="mt-0.5 shrink-0 text-red-700"/>
+      <div className="min-w-0">
+        <h2 id="disabled-title" className="text-lg font-bold leading-7 text-red-900 sm:text-xl">Compte désactivé</h2>
+        <p className="mt-1 text-base leading-6 text-red-950">
+          Vous pouvez consulter les données, mais vous ne pouvez plus les modifier.
+          Contactez un administrateur pour réactiver votre compte.
+        </p>
+      </div>
+    </section>}
     <div className="flex gap-3 items-center flex-wrap justify-between">
       <span className="text-sm text-slate-600">{state.loading ? "Lecture du registre…" : state.error ? "Lecture indisponible" : info}</span>
       <div className="flex items-center gap-4">
@@ -113,7 +125,7 @@ export function Registry({ account, assetsMode }: { account: string; assetsMode:
             <span className="text-slate-500 font-mono text-xs break-all">{isAsset ? "#"+item.id : short(item.account)}</span>
           </span>
           <span className="text-slate-600 text-xs sm:text-sm">{isAsset ? kinds[item.kind] : roles[item.role]}</span>
-          {!isAsset && <span className={item.active ? "text-emerald-700" : "text-amber-700"}>{item.active ? "Actif" : "Inactif"}</span>}
+          {!isAsset && <span className={item.active ? "text-emerald-700" : "rounded-full bg-red-100 px-2 py-1 font-semibold text-red-900"}>{item.active ? "Actif" : "Inactif"}</span>}
           <ChevronRight size={16} className="text-slate-400"/>
         </button>;
       })}
