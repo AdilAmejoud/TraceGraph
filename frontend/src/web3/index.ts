@@ -32,9 +32,11 @@ export async function connectWallet() {
   return provider.getSigner();
 }
 
-export async function writeContract() {
+export async function writeContract(expectedAccount?: string) {
   if (simulated) throw new Error("Mode simulation en lecture seule");
   const signer = await connectWallet();
+  if (expectedAccount && getAddress(expectedAccount) !== signer.address)
+    throw new Error("Le compte a changé. Reconnectez le portefeuille.");
   const contract = await readContract();
   const address = await contract.getAddress();
   if (await signer.provider.getCode(address) !== await contract.runner!.provider!.getCode(address))
