@@ -5,6 +5,7 @@ import { Boxes, Box, Network, ShieldCheck, History, Users, Layers3, LayoutGrid, 
 import { connectWallet, getReader, network, readContract, simulated } from "./web3";
 import { Panel } from "./components/Panel";
 import "./style.css";
+import { AssemblyProducts, AssemblySummary } from "./features/assembly/AssemblyProducts";
 import { Registry } from "./features/identity/Registry";
 
 const routes = [
@@ -116,14 +117,16 @@ function App() {
           <h1 className="text-3xl font-bold tracking-tight">{route?.[1] || "Vue d’ensemble"}</h1>
           <p className="text-slate-500 mt-2">{route?.[4] || "Vérifiez le déploiement local et explorez les interfaces des modules."}</p>
         </div>
-        {route?.[3] !== "M1" && (simulated ? <Samples/> : <NetworkPanel/>)}
+        {!route && <AssemblySummary/>}
+        {route?.[3] !== "M1" && route?.[3] !== "M2" && (simulated ? <Samples/> : <NetworkPanel/>)}
         {route?.[3] === "M1" ? <Registry key={path+account} account={account} assetsMode={path==="assets"}/> :
+        path === "assembly" ? <AssemblyProducts key={account} account={account}/> :
         route ? <Panel title="Interface prévue"><div className="p-6 space-y-4">
           <code className="text-accent">{route[5]}</code>
           <p>Écran métier en attente d’intégration par l’équipe {route[3]}.</p>
           <a href="#/" className="text-accent">Retour à la vue d’ensemble</a>
         </div></Panel> :
-        <Panel title="Modules" action={<span className="text-sm text-slate-500">M1 intégré · M2–M4 en préparation</span>}>
+        <Panel title="Modules" action={<span className="text-sm text-slate-500">M1 et M2 intégrés · M3 et M4 en préparation</span>}>
           {routes.map(([key,name,Icon,team,description]) =>
             <a key={key} href={"#/"+key} className="flex items-center gap-4 px-6 py-4 border-b last:border-0 border-slate-100 hover:bg-blue-50">
               <Icon size={20} className="text-accent"/><strong className="sm:w-36 text-sm">{name}</strong>

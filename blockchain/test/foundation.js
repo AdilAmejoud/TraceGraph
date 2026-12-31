@@ -17,7 +17,7 @@ describe("TraceGraph foundation", function () {
   it("keeps future business calls out of the deployed ABI", async function () {
     const future = new ethers.Interface((await artifacts.readArtifact("ITraceGraph")).abi);
     const current = (await ethers.getContractFactory("TraceGraph")).interface;
-    for (const name of ["addComponent", "reportDefect", "createRecall"]) {
+    for (const name of ["reportDefect", "createRecall"]) {
       assert.ok(future.hasFunction(name));
       assert.equal(current.hasFunction(name), false);
     }

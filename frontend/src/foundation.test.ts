@@ -25,7 +25,7 @@ describe("shared integration", () => {
     const { createReader, checkNetwork } = await import("./web3");
     expect(() => checkNetwork(1n)).toThrow("1337");
     const reader = createReader(new Contract("0x0000000000000000000000000000000000000001", current));
-    await expect(reader.getComponents(1n)).rejects.toThrow("indisponible");
+    await expect(reader.getDefectsByAsset(1n)).rejects.toThrow("indisponible");
     vi.unstubAllGlobals();
   });
 });
