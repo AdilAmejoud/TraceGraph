@@ -5,6 +5,8 @@ import { Boxes, Box, Network, ShieldCheck, History, Users, Layers3, LayoutGrid, 
 import { connectWallet, getReader, network, readContract, simulated } from "./web3";
 import { Panel } from "./components/Panel";
 import "./style.css";
+import { AssemblyProducts, AssemblySummary } from "./features/assembly/AssemblyProducts";
+import { Registry } from "./features/identity/Registry";
 
 const routes = [
   ["identity", "Acteurs", Users, "M1", "Identités et permissions", "getActor"],
@@ -16,8 +18,7 @@ const routes = [
   ["audit", "Historique", History, "M4", "Événements et transactions", "logs"]
 ] as const;
 
-function WalletButton() {
-  const [account, setAccount] = useState("");
+function WalletButton({ account, setAccount }: { account: string; setAccount: (account: string) => void }) {
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
   useEffect(() => {
@@ -86,6 +87,7 @@ function Samples() {
 }
 
 function App() {
+  const [account, setAccount] = useState("");
   const [path, setPath] = useState(location.hash.slice(2));
   useEffect(() => {
     const sync = () => setPath(location.hash.slice(2));
@@ -108,20 +110,23 @@ function App() {
     <div className="min-w-0">
       <header className="bg-white border-b border-slate-200 px-6 lg:px-10 flex flex-wrap items-center justify-between gap-3 py-4">
         <span className="flex items-center gap-2 text-sm text-slate-500"><Workflow size={18}/>Espace technique
-          <ChevronRight size={15}/>{route?.[1] || "Accueil"}</span><WalletButton/>
+          <ChevronRight size={15}/>{route?.[1] || "Accueil"}</span><WalletButton account={account} setAccount={setAccount}/>
       </header>
       <main className="max-w-6xl mx-auto px-5 lg:px-10 py-10 space-y-6">
         <div><p className="text-accent text-xs tracking-[.16em] font-bold mb-2">{route?.[3] || "TRACEGRAPH"} / {simulated ? "SIMULATION" : "GANACHE"}</p>
           <h1 className="text-3xl font-bold tracking-tight">{route?.[1] || "Vue d’ensemble"}</h1>
           <p className="text-slate-500 mt-2">{route?.[4] || "Vérifiez le déploiement local et explorez les interfaces des modules."}</p>
         </div>
-        {simulated ? <Samples/> : <NetworkPanel/>}
-        {route ? <Panel title="Interface prévue"><div className="p-6 space-y-4">
+        {!route && <AssemblySummary/>}
+        {route?.[3] !== "M1" && route?.[3] !== "M2" && (simulated ? <Samples/> : <NetworkPanel/>)}
+        {route?.[3] === "M1" ? <Registry key={path+account} account={account} assetsMode={path==="assets"}/> :
+        path === "assembly" ? <AssemblyProducts key={account} account={account}/> :
+        route ? <Panel title="Interface prévue"><div className="p-6 space-y-4">
           <code className="text-accent">{route[5]}</code>
           <p>Écran métier en attente d’intégration par l’équipe {route[3]}.</p>
           <a href="#/" className="text-accent">Retour à la vue d’ensemble</a>
         </div></Panel> :
-        <Panel title="Modules" action={<span className="text-sm text-slate-500">Interfaces en préparation</span>}>
+        <Panel title="Modules" action={<span className="text-sm text-slate-500">M1 et M2 intégrés · M3 et M4 en préparation</span>}>
           {routes.map(([key,name,Icon,team,description]) =>
             <a key={key} href={"#/"+key} className="flex items-center gap-4 px-6 py-4 border-b last:border-0 border-slate-100 hover:bg-blue-50">
               <Icon size={20} className="text-accent"/><strong className="sm:w-36 text-sm">{name}</strong>

@@ -1,0 +1,11 @@
+  .m1 input, .m1 select { @apply block rounded-lg border border-slate-300 bg-white py-2.5 px-3 text-sm text-navy; }
+  .m1 input, .m1-dialog select { @apply w-full; }
+  .m1 input[type=search] { @apply pl-10; }
+  .m1 button:disabled { @apply opacity-50 cursor-wait; }
+  .m1-row { @apply flex w-full items-center gap-3 sm:gap-5 text-sm px-4 sm:px-6 py-4 text-left border-b last:border-0 border-slate-100 hover:bg-blue-50; }
+  .m1-dialog { @apply m-auto w-[min(92vw,460px)] rounded-2xl bg-white p-6 text-navy shadow-xl; }
+  .m1-dialog::backdrop { background: rgb(15 32 56 / 45%); }
+  .m1-dialog label { @apply block text-sm font-medium; }
+  .m1-dialog label > * { @apply mt-1; }
+  .m1 dt { @apply text-xs text-slate-500 mb-1; }
+  .m1 dd { @apply break-all mb-4 text-sm font-medium; }
